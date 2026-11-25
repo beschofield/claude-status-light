@@ -1,6 +1,6 @@
 # Work status light: security and implementation brief
 
-**Last updated:** 2026-11-24 · **Applies to:** `main` after PR #8 · **Owner:** the person whose desk it sits on
+**Last updated:** 2026-12-06 · **Applies to:** `main` after PR #11 · **Owner:** the person whose desk it sits on
 
 > This brief is kept current: every change to this project that could affect the work light
 > (firmware, the `claude-light` script, hook configuration, build or flashing process) updates
@@ -64,7 +64,8 @@ nothing, and Claude Code works identically with it unplugged.
 |---|---|
 | Microcontroller | Seeed Studio XIAO ESP32-C3 (Espressif ESP32-C3 chip, 21 x 17.8 mm). |
 | LEDs | 12-LED "NeoPixel" ring (Adafruit 1643 RGB, or 2852 RGBW), wired to one data pin. |
-| Other | One 470 ohm resistor, an optional capacitor, three wires, a USB-C cable to the laptop. |
+| Other | One 300-500 ohm resistor (470 or 330), an optional capacitor, three wires, a USB-C cable to the laptop. |
+| Enclosure | Passive 3D-printed plastic with no electronics of its own (for example the water-cube base in `model/water_cube/`, or a jar). The enclosure changes nothing in this brief. |
 | Power | From the laptop's USB port. LED brightness is capped in firmware at 60/255; worst-case draw is well under the 500 mA a USB port supplies. |
 | Radio hardware | The chip has Wi-Fi and Bluetooth hardware, but the work firmware contains **no code** to start either (section 4.2). A small external antenna may be attached but is unused. |
 
@@ -261,3 +262,5 @@ address or token. The two setups share source code but no data, accounts or conn
 |---|---|---|
 | 2026-11-24 | #6 | USB-only firmware builds (`_usb`) with networking compiled out; script's serial mode documented as network-free; work setup guide. |
 | 2026-11-24 | #8 | This brief. Script: networking module now imported only on the home route (never loaded in USB mode); session-state file created owner-only (600). |
+| 2026-12-06 | #10 | None: enclosure CAD only (`model/water_cube/`). No firmware, script, hook or image changes. |
+| 2026-12-06 | #11 | Hardware wording: the data-line resistor can be 300-500 ohm (470 or 330); enclosure row added (passive plastic). Firmware change is a source comment only; images not rebuilt, SHA-256 values re-checked and unchanged. |

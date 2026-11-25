@@ -17,7 +17,7 @@
 constexpr uint32_t USB_WORKING_STALE_MS = 20UL * 60 * 1000;
 constexpr uint32_t USB_NEEDS_STALE_MS = 3UL * 60 * 60 * 1000;
 
-constexpr int LED_PIN = 4;          // XIAO pin D2 (GPIO4) -> 470 ohm -> ring "IN"
+constexpr int LED_PIN = 4;          // XIAO pin D2 (GPIO4) -> 330-470 ohm -> ring "IN"
 constexpr int LED_COUNT = 12;
 constexpr int PIXEL_OFFSET = 0;     // rotate animations so pixel 0 sits where you want it
 constexpr int BOOT_BUTTON = 9;      // the XIAO's BOOT button; hold 2 s (after start-up) for setup
