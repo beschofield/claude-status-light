@@ -4,8 +4,10 @@
 # ///
 """Pictures of the finished lamp: the base plus the designer's panels folded into a cube.
 
-Run:  uv run model/water_cube/make_preview.py [panel_dir]
-      panel_dir defaults to ~/Claude/status-light-models/water-cube (the designer's STLs, not in git)
+Run:  uv run model/water_cube/make_preview.py [source]
+      source: the one-piece 3MF (default ~/Claude/status-light-models/water-cube-onepiece, unzipped
+      watercube1pc.3mf) or a folder of the five glued-version STLs (~/.../water-cube). Not in git.
+      With the one-piece cube it also checks the fit: every tongue/tab point must land in the groove.
 Out:  model/water_cube/out/preview_lamp.png     3D view, cube see-through, ring lit
       model/water_cube/out/preview_section.png  labelled side section through the middle (x = 0)
 
@@ -33,10 +35,12 @@ PANELS = {"top": "水立方-顶面.stl", "s1": "水立方-侧面1.stl", "s2": "�
           "s3": "水立方-侧面3.stl", "s4": "水立方-侧面4.stl"}
 HINGE, BACK_Z = 41.79, -5.36
 H = cb.cube_w / 2
+H_GLUED = 38.0  # the glued panels fold to a 76 mm cube
 SEC_X = 4.0   # section plane: just beside the post's wire groove
 
 
 def fold(name, v):
+    H = H_GLUED
     x, y, z = v[:, 0], v[:, 1], v[:, 2]
     d = z - BACK_Z
     htop = cb.base_h + cb.skin_h
@@ -49,6 +53,39 @@ def fold(name, v):
     if name == "s2":
         return np.c_[x, -H + d, htop - (-HINGE - y)]
     return np.c_[x, H - d, htop - (y - HINGE)]
+
+
+def load_onepiece(d):
+    """The one-piece profile's 'Assembly': five panels placed by component transforms, printed top
+    down (top panel at z = -37.55, open edge with the tabs at +37.55). Flipped onto the base."""
+    import re
+    top = (d / "3D/3dmodel.model").read_text()
+    src = (d / "3D/Objects/object_13.model").read_text()
+    out = {}
+    for oid, t in re.findall(r'object_13.model" objectid="(\d+)"[^>]*transform="([^"]+)"', top):
+        blk = src.split(f'<object id="{oid}"')[1].split("</object>")[0]
+        v = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', blk), float)
+        f = np.array(re.findall(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"', blk), int)
+        m = np.array(t.split(), float).reshape(4, 3)
+        w = v @ m[:3] + m[3]
+        w = np.c_[w[:, 0], -w[:, 1], (cb.base_h - cb.tab_l) + (37.55 - w[:, 2])]   # flip over (mirror y too)
+        out[oid] = trimesh.Trimesh(w, f[:, ::-1], process=False)
+    return out
+
+
+def check_fit(panels):
+    """Every cube vertex below the base top must sit inside the groove, above its floor."""
+    v = np.vstack([m.vertices for m in panels.values()])
+    low = v[v[:, 2] < cb.base_h - 0.01]
+    inset = H - np.max(np.abs(low[:, :2]), axis=1)          # in from the base's outer face
+    g0, g1 = cb.tongue_in - cb.fit, cb.tongue_in + cb.tongue_t + cb.fit
+    floor = cb.base_h - cb.groove_d
+    outer, inner, under = inset.min() - g0, g1 - inset.max(), low[:, 2].min() - floor
+    print(f"fit: {len(low)} tongue/tab points; play to the groove's outer wall {outer:.2f} mm, "
+          f"inner wall {inner:.2f} mm, floor {under:.2f} mm")
+    over = (np.abs(v[:, :2]).max(axis=1) - H).max()
+    print(f"cube's widest point vs the base's outer face: {over:+.2f} mm (negative = base sticks out)")
+    assert outer > 0.1 and inner > 0.1 and under > 0.1, "the cube does not fit the groove"
 
 
 def load_panels(pdir):
@@ -159,7 +196,7 @@ def draw_section(base, panels):
                     arrowprops=dict(arrowstyle="-", color="#777", lw=0.6))
 
     t = cb.base_h + cb.skin_h
-    lab("designer's panels\n(water ripples inside)", (H - 1.5, 60), (48, 66))
+    lab("one-piece cube\n(water ripples inside)", (H - 1.5, 60), (48, 66))
     lab("top panel", (10, t - 2), (20, t + 6))
     lab("12-LED ring, facing up", (cb.ring_od / 2 - 3, cb.ring_top), (24, cb.ring_top + 10))
     lab("spigot centres the ring", (cb.ring_id / 2 - 1, cb.ring_top - 1), (14, cb.ring_top - 12))
@@ -179,10 +216,14 @@ def draw_section(base, panels):
 
 
 def main():
-    pdir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Claude/status-light-models/water-cube"
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Claude/status-light-models/water-cube-onepiece"
     OUT.mkdir(exist_ok=True)
     base = cb.to_trimesh(cb.build_base())
-    panels = load_panels(pdir)
+    if (src / "3D/3dmodel.model").exists():
+        panels = load_onepiece(src)
+        check_fit(panels)
+    else:
+        panels = load_panels(src)
     draw_section(base, panels)
     draw3d(base, panels)
     print("wrote", OUT / "preview_lamp.png", "and", OUT / "preview_section.png")

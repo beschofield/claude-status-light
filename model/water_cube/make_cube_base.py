@@ -17,6 +17,14 @@ Measured from those STLs (2026-12-06):
     reaches 5.1 mm below the skin
 So the cube stands on the base's top face and the tongue + tabs drop into a square groove.
 
+The user prints the ONE-PIECE version (2026-12-06): a MakerWorld print profile ("Combined the 4
+sides and top into 1 piece", watercube1pc.3mf, in ~/Claude/status-light-models/water-cube-onepiece/).
+Same five panel meshes, but its maker placed the sides 0.40 mm (X) and 0.53 mm (Y) too far out, so
+the printed cube is 76.8 x 77.05 mm and the tongues sit that much further out (gaps at the corners
+are 0-0.16 mm, which the slicer closes). With `cube_w` = 77.1 the groove takes the tongue either
+way round with 0.25-0.55 mm play each side, and the base overhangs the cube's X faces by ~0.15 mm.
+For the glued five-panel version set `cube_w` = 76.
+
 Layout (z = 0 on the table, -Y = back, where the USB cable leaves):
   - plinth `cube_w` square, `base_h` tall, open at the top, floor `floor_t`
   - groove round the top, `tongue_in`..`tongue_in + tongue_t` from the outer face, plus `fit` each
@@ -36,7 +44,7 @@ import trimesh
 from manifold3d import Manifold
 
 # --- the cube (measured from the designer's STLs) ---
-cube_w = 76.0        # panel outer width = base outer width
+cube_w = 77.1        # one-piece cube (76.8 x 77.05 printed); 76 for the glued panels
 skin_h = 70.0        # side panel's flat skin, top edge to bottom edge (for the preview)
 tongue_in = 2.2      # tongue's outer face, in from the cube's outer face
 tongue_t = 1.88      # tongue thickness

@@ -1,7 +1,9 @@
 # Water cube lamp: base for the status light
 
 A remix stand for MakerWorld model **1689905, "Water Cube LED Lamp (no hardware & no AMS)"**:
-five textured panels that glue into a cube, with no base of their own. This base holds the XIAO
+five textured panels that glue into a cube, with no base for the status light. **The user prints
+the one-piece version** (a MakerWorld print profile, `watercube1pc.3mf`: the same panels combined
+into one cube, printed top down). This base holds the XIAO
 and lifts the 12-LED ring on a post inside the cube. Chosen 2026-12-06 (ring raised on a post).
 
 ![finished lamp](out/preview_lamp.png)
@@ -12,13 +14,15 @@ and lifts the 12-LED ring on a post inside the cube. Chosen 2026-12-06 (ring rai
 | File | What |
 |---|---|
 | `make_cube_base.py` | the generator: every size is a variable at the top (`uv run model/water_cube/make_cube_base.py`) |
-| `out/cube_base.stl` | the base, 76 × 76 mm, 18 mm plinth, ring top 20 mm above it |
+| `out/cube_base.stl` | the base, 77.1 × 77.1 mm, 18 mm plinth, ring top 20 mm above it |
 | `out/groove_test.stl` | the top 7 mm of the base only: fit test for the panels' tongue |
-| `make_preview.py` | the two pictures above; needs the designer's panel STLs (below) |
+| `make_preview.py` | the two pictures above and the one-piece fit check; needs the designer's files (below) |
 | [`LESSON_CUBE_BASE.md`](LESSON_CUBE_BASE.md) | the same model as Onshape steps |
 
-The designer's panel STLs are **not in this repo** (their licence wasn't checked; MakerWorld blocks
-automated reads). They live in `~/Claude/status-light-models/water-cube/` on charon.
+The designer's files are **not in this repo** (Standard Digital File License: print for yourself,
+don't share remixes). On charon: `~/Claude/status-light-models/water-cube/` (glued panels) and
+`water-cube-onepiece/` (the one-piece 3MF, unzipped). The preview uses the one-piece cube and checks
+its fit: 0.42 mm play to the groove's outer wall, 0.24 inner, 0.50 under the tabs.
 
 ## What was measured from the panels (2026-12-06)
 
@@ -28,6 +32,10 @@ automated reads). They live in `~/Claude/status-light-models/water-cube/` on cha
   (1.88 thick) runs almost the full width for 2.1 mm, and a **6 mm tab** in the middle reaches
   5.1 mm below the skin. The base's groove takes both.
 - Lamp height: 18 (base) + 70 = about 88 mm.
+- **One-piece cube:** same panels, but its profile placed the sides 0.40 mm (X) and 0.53 mm (Y) too
+  far out, so it prints 76.8 × 77.05 mm with the tongues that much further out (corner gaps 0–0.16
+  mm, closed by the slicer). Hence `cube_w` = 77.1: the groove fits either way round, and the base
+  is ~0.15 mm wider than the cube on two faces. Glued version: `cube_w` = 76.
 
 ## Choices made with defaults (change one number and rerun)
 
@@ -42,12 +50,12 @@ automated reads). They live in `~/Claude/status-light-models/water-cube/` on cha
 ## Print
 
 - **Fit test first** (draft settings: 0.28 mm, 10–15% infill, 2 walls, default outer wall speed):
-  `groove_test.stl`, flat side down. When a side panel is printed, its tongue and tab should drop
+  `groove_test.stl`, flat side down. Set the printed cube on it: the tongues and tabs should drop
   in without force and not rattle much. Tight: raise `fit` to 0.5. Loose: 0.3.
 - **Base:** 0.2 mm, upright (open top up), no supports. The USB opening's top is a 13 mm bridge and
   the cone is 45°, both fine. **White or light PLA** bounces the light back up into the cube; a
   dark base makes the bottom of the cube dimmer.
-- **Panels:** the designer's settings, in clear or translucent filament.
+- **Cube:** the one-piece profile's settings (0.2 mm, 2 walls, 15% infill), in clear or translucent filament.
 
 ## Assemble
 

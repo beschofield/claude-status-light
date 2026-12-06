@@ -35,7 +35,7 @@ earlier ones, so order matters. Type the expression exactly, with the `#`.
 
 | Name | Expression | Label should read | What it is |
 |---|---|---|---|
-| `cube_w` | `76` | 76 | cube and base outer width |
+| `cube_w` | `77.1` | 77.1 | base outer width: fits the one-piece cube (76.8 × 77.05 printed); `76` for the glued panels |
 | `tongue_in` | `2.2` | 2.2 | panel tongue's outer face, in from the outside |
 | `tongue_t` | `1.88` | 1.88 | tongue thickness |
 | `tab_l` | `5.1` | 5.1 | tab reach below the panel skin |
@@ -59,7 +59,7 @@ earlier ones, so order matters. Type the expression exactly, with the `#`.
 | `usb_wall` | `2` | 2 | back wall at the port |
 | `recess_w` | `#xiao_w + 2 * #fit + 4` | 22.6 | thinned strip of back wall |
 | `recess_top` | `#base_h - #groove_d - 1` | 11.4 | top of the thinned strip |
-| `xiao_y0` | `#cube_w / 2 - #usb_wall - #usb_over` | 35.5 | board's USB end, from the X axis line |
+| `xiao_y0` | `#cube_w / 2 - #usb_wall - #usb_over` | 36.05 | board's USB end, from the X axis line |
 | `usb_zc` | `#floor_t + #bridge_h + #pcb_t + #usb_c_h / 2` | 6.1 | socket centre height |
 | `ring_od` | `36.8` | 36.8 | ring outside |
 | `ring_id` | `23.3` | 23.3 | ring hole |
@@ -92,7 +92,7 @@ earlier ones, so order matters. Type the expression exactly, with the `#`.
 ## Step 2: the cavity (~5 min)
 
 1. Sketch on the plinth's **top face**. Center point rectangle on the origin, both sides
-   `#cube_w - 2 * #cav_in` (label 63.04).
+   `#cube_w - 2 * #cav_in` (label 64.14).
 2. **Extrude Remove**, depth `#base_h - #floor_t` (label 16), **Merge with all** ticked. The
    preview should go down into the block. If it points up into the air, click Opposite direction.
 
@@ -100,8 +100,8 @@ earlier ones, so order matters. Type the expression exactly, with the `#`.
 
 1. Sketch on the **top face** again (now a 6.48 mm square frame). Two center point rectangles on
    the origin:
-   - outer: both sides `#cube_w - 2 * (#tongue_in - #fit)` (label 72.4)
-   - inner: both sides `#cube_w - 2 * (#tongue_in + #tongue_t + #fit)` (label 67.04)
+   - outer: both sides `#cube_w - 2 * (#tongue_in - #fit)` (label 73.5)
+   - inner: both sides `#cube_w - 2 * (#tongue_in + #tongue_t + #fit)` (label 68.14)
 2. **Extrude Remove**: click inside the band between the two rectangles (only that region turns
    blue), depth `#groove_d`.
 3. Check with a **section view** on the Front plane: a slot 2.68 wide, 5.6 deep, 1.8 mm in from
@@ -115,8 +115,8 @@ The back wall is 6.48 thick, too thick for a USB plug to seat. Thin it to 2 mm r
    **Corner rectangle**, toward the bottom of the screen:
    - width `#recess_w`, centred on the Y axis line (add a **Midpoint**/**Symmetric** constraint
      with the Y axis line, or dimension each side edge `#recess_w / 2` from it)
-   - outer edge: vertical distance from the X axis line `#cube_w / 2 - #usb_wall` (label 36)
-   - inner edge: vertical distance from the X axis line `#cube_w / 2 - #cav_in - 1` (label 30.52):
+   - outer edge: vertical distance from the X axis line `#cube_w / 2 - #usb_wall` (label 36.55)
+   - inner edge: vertical distance from the X axis line `#cube_w / 2 - #cav_in - 1` (label 31.07):
      it runs 1 mm out into the open cavity so the cut has no paper-thin sliver
 2. **Extrude Remove** *up*, depth `#recess_top - #floor_t` (label 9.4).
 3. Sketch on the **outer back face** (the face toward −Y). Press **N** (normal to). Center point
@@ -133,9 +133,9 @@ The back wall is 6.48 thick, too thick for a USB plug to seat. Thin it to 2 mm r
 
    | Rectangle | Edge nearer the back | Edge nearer the centre |
    |---|---|---|
-   | bridge 1 | `#xiao_y0` (35.5) | `#xiao_y0 - #bridge_w` (33.5) |
-   | bridge 2 | `#xiao_y0 - #xiao_l + #bridge_w` (16.5) | `#xiao_y0 - #xiao_l` (14.5) |
-   | stop | `#xiao_y0 - #xiao_l - #fit` (14.1) | `#xiao_y0 - #xiao_l - #fit - 2` (12.1) |
+   | bridge 1 | `#xiao_y0` (36.05) | `#xiao_y0 - #bridge_w` (34.05) |
+   | bridge 2 | `#xiao_y0 - #xiao_l + #bridge_w` (17.05) | `#xiao_y0 - #xiao_l` (15.05) |
+   | stop | `#xiao_y0 - #xiao_l - #fit` (14.65) | `#xiao_y0 - #xiao_l - #fit - 2` (12.65) |
 
 2. **Extrude** (Add): select both bridges, depth `#bridge_h`.
 3. **Extrude** (Add): click **Show sketch** on the same sketch, select the stop, depth
@@ -187,7 +187,7 @@ Revolve spins a half-profile around an axis. Draw the post's right half, then sp
 
 ## Step 8: check and export (~5 min)
 
-- Right-click the part → **Mass properties**: volume should be **43,120 mm³** (within about 10 mm³:
+- Right-click the part → **Mass properties**: volume should be **43,847 mm³** (within about 10 mm³:
   Onshape's circles are exact, the generator's have 96 sides).
 - Section view on the Front plane, offset 4 mm: compare with
   [`out/preview_section.png`](out/preview_section.png).
