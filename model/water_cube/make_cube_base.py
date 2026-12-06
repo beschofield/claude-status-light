@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["manifold3d>=2.5", "numpy", "trimesh"]
 # ///
-"""Base for the water cube lamp: holds the XIAO and lifts the ring on a post inside the cube.
+"""Base for the water cube lamp: holds the XIAO and sets the ring on a short pedestal inside the cube.
 
 Run:  uv run model/water_cube/make_cube_base.py
 Out:  model/water_cube/out/cube_base.stl   the base (print upright, open top up, no supports)
@@ -34,8 +34,8 @@ Layout (z = 0 on the table, -Y = back, where the USB cable leaves):
   - back wall thinned to `usb_wall` round the port so the plug seats; `usb_w` x `usb_h` opening
   - pedestal post in the centre: stem, 45-degree cone, seat disc, and a spigot that centres the
     ring by its 23.3 mm hole; ring top `ring_rise` above the base top
-  - wire groove down the back of the post (facing the XIAO), through the seat's edge, so the
-    three wires from the ring's pads tuck in
+  - wire notch down the back of the pedestal (facing the XIAO), through the seat's edge; the
+    ring's pads face the back so the three wires drop straight to the XIAO (~2.5 cm)
 """
 from pathlib import Path
 
@@ -80,7 +80,10 @@ recess_top = base_h - groove_d - 1.0  # stays 1 mm under the groove
 ring_od = 36.8
 ring_id = 23.3
 ring_t = 3.6
-ring_rise = 20.0     # ring top above the base top (user chose raised, 2026-12-06)
+ring_rise = 4.0      # ring top above the base top. Was 20 (a raised post); lowered 2026-12-06 (user):
+                     # the LEDs face up and light nothing below their own level, so a 20 mm post
+                     # left the bottom ~20 mm of the cube unlit and the top corners at 0.28 of the
+                     # top centre. At 4 mm: sides lit almost to the base, corners 0.42 (direct light).
 seat_d = 30.0        # seat disc: the ring overhangs it, so the back pads are clear
 seat_t = 3.0
 stem_d = 14.0

@@ -64,7 +64,7 @@ earlier ones, so order matters. Type the expression exactly, with the `#`.
 | `ring_od` | `36.8` | 36.8 | ring outside |
 | `ring_id` | `23.3` | 23.3 | ring hole |
 | `ring_t` | `3.6` | 3.6 | ring thickness |
-| `ring_rise` | `20` | 20 | ring top above the base top |
+| `ring_rise` | `4` | 4 | ring top above the base top (low lights the cube evenly) |
 | `seat_d` | `30` | 30 | seat disc |
 | `seat_t` | `3` | 3 | seat thickness |
 | `stem_d` | `14` | 14 | post stem |
@@ -73,8 +73,8 @@ earlier ones, so order matters. Type the expression exactly, with the `#`.
 | `spig_od` | `#ring_id - 0.6` | 22.7 | spigot outside (0.3 play each side) |
 | `wire_w` | `5` | 5 | wire groove width |
 | `wire_dep` | `4` | 4 | wire groove depth into the stem |
-| `ring_top` | `#base_h + #ring_rise` | 38 | |
-| `seat_top` | `#ring_top - #ring_t` | 34.4 | |
+| `ring_top` | `#base_h + #ring_rise` | 22 | |
+| `seat_top` | `#ring_top - #ring_t` | 18.4 | |
 | `cone_h` | `(#seat_d - #stem_d) / 2` | 8 | 45° cone |
 
 > `fit` here is 0.4, unlike the mushroom base's `fit`. Variables belong to their own Part Studio,
@@ -155,11 +155,11 @@ Revolve spins a half-profile around an axis. Draw the post's right half, then sp
    |---|---|---|
    | A | 0 (on the axis) | `#floor_t` (2) |
    | B | `#stem_d / 2` (7) | `#floor_t` |
-   | C | `#stem_d / 2` | `#seat_top - #seat_t - #cone_h` (23.4) |
-   | D | `#seat_d / 2` (15) | `#seat_top - #seat_t` (31.4) |
-   | E | `#seat_d / 2` | `#seat_top` (34.4) |
+   | C | `#stem_d / 2` | `#seat_top - #seat_t - #cone_h` (7.4) |
+   | D | `#seat_d / 2` (15) | `#seat_top - #seat_t` (15.4) |
+   | E | `#seat_d / 2` | `#seat_top` (18.4) |
    | F | `#spig_od / 2` (11.35) | `#seat_top` |
-   | G | `#spig_od / 2` | `#seat_top + #spigot_h` (36.4) |
+   | G | `#spig_od / 2` | `#seat_top + #spigot_h` (20.4) |
    | H | `#spig_od / 2 - #spigot_t` (9.75) | `#seat_top + #spigot_h` |
    | I | `#spig_od / 2 - #spigot_t` | `#seat_top` |
    | J | 0 (on the axis) | `#seat_top` |
@@ -180,14 +180,14 @@ Revolve spins a half-profile around an axis. Draw the post's right half, then sp
 2. **Extrude Remove**:
    - tick **Start offset**, offset distance `#floor_t + 1` (3), upward: the groove stops 1 mm
      above the floor
-   - depth `#ring_top - #floor_t` (36): past the spigot top
+   - depth `#ring_top - #floor_t` (20): past the spigot top
    - **Merge scope**: untick **Merge with all**, then click the **post** only. Otherwise the cut
      would also notch the XIAO's stop and bridge, which sit under it.
 3. **Boolean** → **Union**, select `cube-base` and `post`. One part again.
 
 ## Step 8: check and export (~5 min)
 
-- Right-click the part → **Mass properties**: volume should be **43,847 mm³** (within about 10 mm³:
+- Right-click the part → **Mass properties**: volume should be **41,693 mm³** (within about 10 mm³:
   Onshape's circles are exact, the generator's have 96 sides).
 - Section view on the Front plane, offset 4 mm: compare with
   [`out/preview_section.png`](out/preview_section.png).
@@ -195,7 +195,8 @@ Revolve spins a half-profile around an axis. Draw the post's right half, then sp
 
 ## Change it later
 
-- **Raise the ring**: `ring_rise`. Everything on the post follows. Check your wire lengths first.
+- **Ring height**: `ring_rise`. Everything on the pedestal follows. Higher makes the bottom of
+  the cube darker (the LEDs face up), so keep it low.
 - **Groove too tight/loose** after the fit test: `fit`.
 - **Your XIAO measures differently**: `usb_over`, `pcb_t`, `usb_c_h`, `xiao_l`, `xiao_w`. The USB
   opening and bridges follow.

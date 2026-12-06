@@ -10,7 +10,7 @@ of translucent mushrooms; later ones may just sit in a jar or frosted cup.
 **Enclosure CAD (since 2026-12-06, owner: "I want it like the ghost figure"):** Claude generates
 each part with a Python generator (uv run, manifold3d) AND writes a complete click-by-click Onshape
 lesson for the same model, same variable names. Design decisions stay the owner's: recommend, let
-her choose. First one: model/water_cube/ (base for MakerWorld's Water Cube lamp, one-piece version, ring on a post).
+her choose. First one: model/water_cube/ (base for MakerWorld's Water Cube lamp, one-piece version, ring on a low pedestal).
 
 ## Per-light choices (like RGB vs RGBW)
 Each light picks a **ring** (RGB / RGBW) and a **connection**, one firmware build per pair:

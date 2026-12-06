@@ -36,7 +36,7 @@ PANELS = {"top": "水立方-顶面.stl", "s1": "水立方-侧面1.stl", "s2": "�
 HINGE, BACK_Z = 41.79, -5.36
 H = cb.cube_w / 2
 H_GLUED = 38.0  # the glued panels fold to a 76 mm cube
-SEC_X = 4.0   # section plane: just beside the post's wire groove
+SEC_X = 4.0   # section plane: just beside the pedestal's wire notch
 
 
 def fold(name, v):
@@ -153,7 +153,7 @@ def draw3d(base, panels):
     ax.set_box_aspect((1, 1, 1))
     ax.view_init(elev=20, azim=58)
     ax.set_axis_off()
-    ax.set_title("Water cube status light: base + post + ring (cube shown see-through)",
+    ax.set_title("Water cube status light: base, pedestal and ring (cube shown see-through)",
                  color="white", fontsize=10)
     fig.tight_layout()
     fig.savefig(OUT / "preview_lamp.png", facecolor=fig.get_facecolor())
@@ -198,9 +198,9 @@ def draw_section(base, panels):
     t = cb.base_h + cb.skin_h
     lab("one-piece cube\n(water ripples inside)", (H - 1.5, 60), (48, 66))
     lab("top panel", (10, t - 2), (20, t + 6))
-    lab("12-LED ring, facing up", (cb.ring_od / 2 - 3, cb.ring_top), (24, cb.ring_top + 10))
-    lab("spigot centres the ring", (cb.ring_id / 2 - 1, cb.ring_top - 1), (14, cb.ring_top - 12))
-    lab("post: seat, 45° cone, stem\n(wire groove on the back side)", (-cb.stem_d / 2, 20), (-74, 40))
+    lab("12-LED ring, facing up", (cb.ring_od / 2 - 3, cb.ring_top), (24, cb.ring_top + 22))
+    lab("spigot centres the ring", (cb.ring_id / 2 - 1, cb.ring_top - 1), (6, cb.ring_top + 12))
+    lab("pedestal: seat, 45° cone, stem\n(wire notch on the back side)", (-cb.stem_d / 2 + 1, cb.floor_t + 3), (-74, 40))
     lab("tongue + tab drop into\nthe groove (0.4 mm play)", (-H + 3.3, cb.base_h - 2), (-74, 27))
     lab("XIAO ESP32-C3 on bridges", (yx + 12, cb.xiao_z0 + 0.5), (-30, -9))
     lab("USB-C out the back", (-H, cb.usb_zc), (-74, 2))
@@ -208,7 +208,7 @@ def draw_section(base, panels):
             f"lamp about {t:.0f} mm tall", ha="center", fontsize=9)
     ax.set_aspect("equal")
     ax.set_xlim(-76, 76); ax.set_ylim(-20, t + 14)
-    ax.set_title(f"Side section {SEC_X:.0f} mm off centre, beside the wire groove (back = left)", fontsize=11)
+    ax.set_title(f"Side section {SEC_X:.0f} mm off centre, beside the wire notch (back = left)", fontsize=11)
     ax.axis("off")
     fig.tight_layout()
     fig.savefig(OUT / "preview_section.png")
