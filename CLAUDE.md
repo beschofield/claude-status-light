@@ -82,7 +82,7 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
 | Hooks / client on charon | **Not installed** (checked 2026-12-06; on purpose until the wired light passes `--test`). |
 | Work laptop | Nothing installed. OS and Python availability unknown. |
 | Enclosure (home light) | **Water cube** (MakerWorld 1689905, the one-piece print profile): base merged in PR #10, see model/water_cube/README.md. Ring sits 4 mm above the base (low lights the cube evenly). Not printed yet. Plumbob (thing:6884246) shelved by the owner. Mushroom base (Onshape lessons 1-2, model/ONSHAPE.md) not continued. |
-| Repo | PRs #1-#8 and #10 merged. This branch also carries PR #9's notes (close #9 when this merges) and the data-resistor wording (300-500 ohm). |
+| Repo | PRs #1-#8, #10 and #11 merged; #9 closed (superseded by #11). Clean `main` only: no other branches or worktrees (2026-12-06). |
 
 **Next steps, in order**
 1. *Owner:* plug the antenna into XIAO #1's U.FL socket.
