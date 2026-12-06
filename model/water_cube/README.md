@@ -42,7 +42,8 @@ its fit: 0.42 mm play to the groove's outer wall, 0.24 inner, 0.50 under the tab
 
 | Variable | Value | Why |
 |---|---|---|
-| `base_h` | 18 | the USB opening has to fit under the groove: 16.5 is the minimum, 18 leaves 1.5 mm spare |
+| `base_h` | 18 | the USB opening has to fit under the groove: 17.5 is the minimum with the 9.6 mm opening, 18 leaves 0.5 mm spare |
+| `usb_w`, `usb_h` | 13.2, 9.6 | the owner's cable plug is 12.23 × 8.56 mm (25.5 long): ~0.5 mm play each side |
 | `ring_rise` | 4 | ring top above the base. Low is even: the LEDs face up and light nothing below their own level. Modelled direct light: top corners 0.42 of the top centre, side walls up to 0.91 and lit almost to the base (a 20 mm post: corners 0.28, bottom 20 mm dark). Wires XIAO → ring ~2.5 cm straight; yours are 6–10 cm |
 | `fit` | 0.4 | per side in the groove; the cube only rests in it |
 | `seat_d` | 30 | smaller than the ring (36.8), so the solder pads and resistor on its back hang free |
@@ -53,7 +54,7 @@ its fit: 0.42 mm play to the groove's outer wall, 0.24 inner, 0.50 under the tab
 - **Fit test first** (draft settings: 0.28 mm, 10–15% infill, 2 walls, default outer wall speed):
   `groove_test.stl`, flat side down. Set the printed cube on it: the tongues and tabs should drop
   in without force and not rattle much. Tight: raise `fit` to 0.5. Loose: 0.3.
-- **Base:** 0.2 mm, upright (open top up), no supports. The USB opening's top is a 13 mm bridge and
+- **Base:** 0.2 mm, upright (open top up), no supports. The USB opening's top is a 13.2 mm bridge and
   the cone is 45°, both fine. **White or light PLA** bounces the light back up into the cube; a
   dark base makes the bottom of the cube dimmer.
 - **Cube:** the one-piece profile's settings (0.2 mm, 2 walls, 15% infill), in clear or translucent filament.
