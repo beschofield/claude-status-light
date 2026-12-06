@@ -1,6 +1,6 @@
 # Work status light: security and implementation brief
 
-**Last updated:** 2026-12-06 · **Applies to:** `main` after PR #11 · **Owner:** the person whose desk it sits on
+**Last updated:** 2026-12-06 · **Applies to:** `main` after PR #13 · **Owner:** the person whose desk it sits on
 
 > This brief is kept current: every change to this project that could affect the work light
 > (firmware, the `claude-light` script, hook configuration, build or flashing process) updates
@@ -20,7 +20,9 @@
   code, file names, paths, usernames or any other data ever leave the laptop or reach the light.
 - **What runs on the laptop:** one ~180-line Python script using only the standard library,
   started by Claude Code's own hook feature for each event and exiting within milliseconds. No
-  installer, no admin rights, no drivers, no background service, no auto-update.
+  installer, no admin rights, no drivers, no background service, no auto-update. (Linux only:
+  the account must be allowed to use serial ports, the `dialout` group; if it isn't already, that
+  is a one-time admin change. See 5.1.)
 - **What it stores:** one small owner-only file (permissions 600) listing active Claude Code
   session IDs (random identifiers) with their one-letter state and a timestamp. Entries expire.
 - **The device can't act as a keyboard or USB drive.** Its chip (ESP32-C3) only has a fixed-
@@ -124,8 +126,9 @@ The USB binary is about 323 KB versus about 1.4 MB for the Wi-Fi build.
 ### 4.4 USB identity and what the device can't do
 - The ESP32-C3's only USB hardware is a fixed-function **USB Serial/JTAG controller**. The laptop
   sees a standard serial port (CDC-ACM; e.g. "USB Serial Device (COMx)" on Windows,
-  `/dev/cu.usbmodem…` on macOS) and a JTAG debug interface, with Espressif's vendor ID **0x303A**
-  (product ID 0x1001, "USB JTAG/serial debug unit"). Both use drivers built into Windows 10+ and macOS.
+  `/dev/cu.usbmodem…` on macOS, `/dev/ttyACM0` on Linux) and a JTAG debug interface, with
+  Espressif's vendor ID **0x303A** (product ID 0x1001, "USB JTAG/serial debug unit"). Both use
+  drivers built into Windows 10+, macOS and the Linux kernel (`cdc_acm`).
 - This controller is not programmable as other USB device types: the ESP32-C3 has no general USB
   (OTG) controller, so the device **cannot** pretend to be a keyboard, mouse, network adapter or
   storage drive, whatever firmware is on it.
@@ -138,12 +141,18 @@ The USB binary is about 323 KB versus about 1.4 MB for the Wi-Fi build.
 Exactly three things, all by hand, in the user's own account:
 1. **`claude-light`**: one Python file (~180 lines), copied over by USB stick or typed in. The
    repository is not cloned and GitHub is not accessed from the work laptop.
-2. **`~/.config/claude-status-light/client.conf`**: one line, e.g. `serial=COM5` (Windows) or
-   `serial=/dev/cu.usbmodem1101` (macOS). No server address, no token, no credentials.
+2. **`~/.config/claude-status-light/client.conf`**: one line, e.g. `serial=COM5` (Windows),
+   `serial=/dev/cu.usbmodem1101` (macOS) or `serial=/dev/ttyACM0` (Linux). No server address, no
+   token, no credentials.
 3. **Six hook entries** in Claude Code's user settings (`~/.claude/settings.json`), shown below.
 
 Nothing else: no installer, no admin or root rights, no drivers, no system services or startup
 items, no scheduled tasks, no browser extensions, no third-party Python packages, no auto-update.
+
+**Linux exception:** serial ports (`/dev/ttyACM0`) are normally writable only by root and the
+`dialout` group (`uucp` on Arch). If the user's account isn't in that group already, an
+administrator adds it once (`usermod -aG dialout <user>`). That grants access to serial ports
+only; nothing else is installed or run with elevated rights. macOS and Windows need no such step.
 Requires an existing Python 3 (standard library only).
 
 ### 5.2 Hook configuration
@@ -230,9 +239,10 @@ The session IDs are random identifiers Claude Code generates; they contain no na
 2. **Turn off Wi-Fi / unplug the network**, then use Claude Code: the light still works, because
    nothing needs the network.
 3. **Watch network activity** (e.g. Little Snitch / `nettop` on macOS, Resource Monitor or
-   `netstat -b` on Windows) while Claude Code runs: no connections from `python`.
-4. **Check the USB device**: Windows Device Manager or macOS System Information → USB shows vendor
-   0x303A, "USB JTAG/serial debug unit": a serial port, no keyboard or storage.
+   `netstat -b` on Windows, `ss -tunp` on Linux) while Claude Code runs: no connections from
+   `python`.
+4. **Check the USB device**: Windows Device Manager, macOS System Information → USB, or `lsusb` on
+   Linux shows vendor 0x303A, "USB JTAG/serial debug unit": a serial port, no keyboard or storage.
 5. **Check that the device has no radio code**: from a checkout of this repo on a personal machine,
    `cd firmware && pio run -e xiao_rgb_usb`, then list symbols in
    `.pio/build/xiao_rgb_usb/firmware.elf` with the toolchain's `nm` and search for `esp_wifi_`,
@@ -247,6 +257,8 @@ The session IDs are random identifiers Claude Code generates; they contain no na
   couldn't present as a keyboard or drive, and it receives nothing but single letters.
 - **The script needs Python 3 on the laptop.** If installing or using Python isn't allowed, an
   equivalent PowerShell (Windows) or zsh (macOS) script can be written with the same behavior.
+- **Linux needs serial-port permission** (the `dialout` group, section 5.1): a one-time admin
+  change if the account doesn't have it.
 - **The device is visible** to endpoint-management tools as an Espressif USB serial device.
 - **Brightness and colors** are cosmetic settings in firmware; they don't affect any of the above.
 
@@ -263,4 +275,5 @@ address or token. The two setups share source code but no data, accounts or conn
 | 2026-11-24 | #6 | USB-only firmware builds (`_usb`) with networking compiled out; script's serial mode documented as network-free; work setup guide. |
 | 2026-11-24 | #8 | This brief. Script: networking module now imported only on the home route (never loaded in USB mode); session-state file created owner-only (600). |
 | 2026-12-06 | #10 | None: enclosure CAD only (`model/water_cube/`). No firmware, script, hook or image changes. |
+| 2026-12-06 | #13 | Docs only: Linux covered alongside macOS and Windows (port name, the `dialout` serial-port permission and its one-time admin step, Linux checks for reviewers). No firmware, script, hook or image changes; image SHA-256 values unchanged. |
 | 2026-12-06 | #11 | Hardware wording: the data-line resistor can be 300-500 ohm (470 or 330); enclosure row added (passive plastic). Firmware change is a source comment only; images not rebuilt, SHA-256 values re-checked and unchanged. |

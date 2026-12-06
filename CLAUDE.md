@@ -76,15 +76,21 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
 | Piece | State |
 |---|---|
 | Hub on charon | **Live** (`/healthz` ok, 2026-12-06). `status-hub` user service, enabled at boot, sandboxed/hardened; public at `https://charon.taildc6780.ts.net/status-light`; token in `~/.config/claude-status-light/token`. No sessions reporting yet. |
-| Home light (XIAO #1) | RGB Wi-Fi image from PR #5 (before the looks table, so no `p`/`[`/`]` yet), on home Wi-Fi. **Soldered to the RGB ring 1643 (2026-12-05):** 6-10 cm wires, resistor at the ring end, no capacitor. **Antenna not plugged in yet. `claude-light --test` not run.** Unconfirmed: whether the hub address/token/channel were entered on the setup screen. |
-| Work light (XIAO #2) | Untouched. Will get `status-light-rgb_usb-full.bin` (or `rgbw_usb`) flashed at home. |
+| XIAO #1 | **Becoming the USB work light for now (owner, 2026-12-06):** to be reflashed with `status-light-rgb_usb-full.bin` (wipes its Wi-Fi settings; reflash the Wi-Fi image to make it the home light again). Before that: RGB Wi-Fi image from PR #5 (before the looks table, so no `p`/`[`/`]` yet), on home Wi-Fi. **Soldered to the RGB ring 1643 (2026-12-05):** 6-10 cm wires, resistor at the ring end, no capacitor. **Antenna not plugged in yet. `claude-light --test` not run.** Unconfirmed: whether the hub address/token/channel were entered on the setup screen. |
+| XIAO #2 | Untouched, unsoldered. Later: the home Wi-Fi light or a second work light. |
 | Rings | RGB 1643 (on the home light) and RGBW 2852 natural (not used yet). |
-| Hooks / client on charon | **Not installed** (checked 2026-12-06; on purpose until the wired light passes `--test`). |
-| Work laptop | Nothing installed. OS and Python availability unknown. |
+| Hooks / client on charon | **Not installed** (checked 2026-12-06). On hold while #1 is the USB light. |
+| Work machines | **macOS and Linux, Python 3 allowed** (owner, 2026-12-06). Nothing installed yet. Linux needs the account in `dialout` for `/dev/ttyACM0` (docs/work-usb.md). |
 | Enclosure (home light) | **Water cube** (MakerWorld 1689905, the one-piece print profile): base merged in PR #10, see model/water_cube/README.md. Ring sits 4 mm above the base (low lights the cube evenly). Not printed yet. Plumbob (thing:6884246) shelved by the owner. Mushroom base (Onshape lessons 1-2, model/ONSHAPE.md) not continued. |
 | Repo | PRs #1-#8, #10 and #11 merged; #9 closed (superseded by #11). Clean `main` only: no other branches or worktrees (2026-12-06). |
 
-**Next steps, in order**
+**Next steps, in order** (USB work light first, owner 2026-12-06)
+0. *Owner, at home:* flash XIAO #1 with `firmware/images/status-light-rgb_usb-full.bin` at **0x0**
+   (esptool-js), RESET, test in the Console tab: `w` `n` `r` `i` `?`. Then on each work machine
+   (macOS, Linux): docs/work-usb.md steps 2-4 (copy only the script, `client.conf` with `serial=`,
+   `--test`, hooks). Watch for the light resetting or going dark after each write: that would mean
+   opening/closing the port toggles DTR/RTS and resets the chip (not yet tested on real hardware).
+   Steps 1-5 below (home Wi-Fi light) resume after this, on XIAO #2 or a reflashed #1.
 1. *Owner:* plug the antenna into XIAO #1's U.FL socket.
 2. *Owner (optional, recommended):* flash `firmware/images/status-light-rgb_wifi-update.bin`
    at **0xe000** to get the looks table, `p` preview and `[`/`]` (keeps Wi-Fi and settings).
@@ -101,10 +107,7 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
    measures the XIAO (board thickness, USB-C socket height and overhang); Claude sets
    `pcb_t`/`usb_c_h`/`usb_over` and reruns the generator; print the base in white/light PLA;
    assemble (README "Assemble": ring pads face the back, wires drop ~2.5 cm to the XIAO).
-7. Then the work light (docs/work-usb.md): flash XIAO #2 with the `_usb` image at home, solder,
-   test in the flasher's Console tab; ask the owner for the work laptop's OS and whether Python 3
-   is allowed (if not, write a PowerShell/zsh client). **Update docs/WORK-LIGHT-BRIEF.md** with
-   anything that changes.
+7. **Update docs/WORK-LIGHT-BRIEF.md** with anything about the work light that changes.
 
 ## Open items / notes
 - Security: owner is cautious about the public hub. Hardened 2026-11-24: sandboxed systemd

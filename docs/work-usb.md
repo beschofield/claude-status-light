@@ -36,7 +36,7 @@ USB stick, or open it and retype/paste it. Don't clone the repo or log into GitH
 Needs Python 3 on the laptop; if it isn't there and you can't install it, a version in the
 laptop's own shell (PowerShell or zsh) can be written instead.
 
-Suggested place: `~/claude-light/claude-light` (macOS) or
+Suggested place: `~/claude-light/claude-light` (macOS or Linux) or
 `C:\Users\<you>\claude-light\claude-light` (Windows).
 
 ## 3. Tell it which port the light is on
@@ -44,6 +44,10 @@ Suggested place: `~/claude-light/claude-light` (macOS) or
 Plug the light into the laptop, then find its port:
 - **Windows:** Device Manager → Ports (COM & LPT) → "USB Serial Device (COM5)" or similar.
 - **macOS:** in Terminal, `ls /dev/cu.usbmodem*`.
+- **Linux:** `ls /dev/ttyACM*` (usually `/dev/ttyACM0`). Your account needs write access to it:
+  run `groups` and look for `dialout` (Debian, Ubuntu, Fedora) or `uucp` (Arch). If it isn't
+  there, adding it is a one-time admin action (`sudo usermod -aG dialout $USER`, then log out and
+  back in), so ask IT if you don't have sudo. `ls -l /dev/ttyACM0` shows which group owns the port.
 
 Create the config file (folder `.config/claude-status-light` in your home folder) named
 `client.conf`, with exactly one line:
@@ -51,7 +55,7 @@ Create the config file (folder `.config/claude-status-light` in your home folder
 ```
 serial=COM5
 ```
-(or `serial=/dev/cu.usbmodem1101` on macOS). No hub, no token.
+(or `serial=/dev/cu.usbmodem1101` on macOS, `serial=/dev/ttyACM0` on Linux). No hub, no token.
 
 Test: `python3 ~/claude-light/claude-light --test` (Windows: `python C:\Users\<you>\claude-light\claude-light --test`).
 The light cycles blue, amber, green, off.
@@ -60,7 +64,7 @@ The light cycles blue, amber, green, off.
 
 Merge the `"hooks"` block from `client/hooks-settings.json` into the laptop's
 `~/.claude/settings.json`, changing each command to the file's path, e.g.
-- macOS: `python3 ~/claude-light/claude-light w`
+- macOS or Linux: `python3 ~/claude-light/claude-light w`
 - Windows: `python C:/Users/<you>/claude-light/claude-light w`
 
 (retype the small block rather than downloading it). Start a Claude Code session: the light
