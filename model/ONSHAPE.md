@@ -1,8 +1,9 @@
 # Onshape modeling log
 
-The owner is learning Onshape (first time, started 2026-11-20) and builds the model
-herself. Teach one lesson at a time, click by click, and review her screenshots; don't
-generate the CAD.
+The owner is learning Onshape (first time, started 2026-11-20). Lessons 1-2 below she built
+herself. **Since 2026-12-06 Claude generates the parts too** and writes each one as a full Onshape
+lesson (first: [water_cube/LESSON_CUBE_BASE.md](water_cube/LESSON_CUBE_BASE.md)). Teach click by
+click and review her screenshots.
 
 Onshape document: "claude status light" (free plan, so it is public). One Part Studio.
 
