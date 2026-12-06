@@ -7,8 +7,10 @@ Cute desk status lights that show what Claude Code is doing, at home and at work
 uses Claude Code on a different device). A kit, so more lights are easy: each light is a
 Seeed XIAO ESP32-C3 + a 12-LED NeoPixel ring. The first one lives in a 3D-printed cluster
 of translucent mushrooms; later ones may just sit in a jar or frosted cup.
-The owner designs the enclosure herself in Onshape, so teach and review step by step
-rather than generating CAD (see model/ONSHAPE.md).
+**Enclosure CAD (since 2026-12-06, owner: "I want it like the ghost figure"):** Claude generates
+each part with a Python generator (uv run, manifold3d) AND writes a complete click-by-click Onshape
+lesson for the same model, same variable names. Design decisions stay the owner's: recommend, let
+her choose. First one: model/water_cube/ (base for MakerWorld's Water Cube lamp, ring on a post).
 
 ## Per-light choices (like RGB vs RGBW)
 Each light picks a **ring** (RGB / RGBW) and a **connection**, one firmware build per pair:
@@ -79,7 +81,9 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
   timeout (must stay above the Funnel proxy's 90 s). Keep it that way when changing the hub.
 - Work laptop OS unknown; the USB client needs Python 3 there. If Python isn't allowed, write
   a PowerShell/zsh-only client (still no network).
-- Enclosure: lesson 3 swaps the Flora pocket for a XIAO pocket (model/ONSHAPE.md).
+- Enclosure: water cube base generated (model/water_cube/README.md): fit-test the groove, measure
+  the XIAO and rerun before the final print. Mushroom base: lesson 3 swaps the Flora pocket for a
+  XIAO pocket (model/ONSHAPE.md).
 - Test whether T3 Code triggers the Claude Code hooks. ChatGPT has no hooks (browser
   extension idea). Codex has its own hook/notify config: could call claude-light too.
 - Order (2026-11-24): the first physical prototype is the **home Wi-Fi light** (RGB ring
