@@ -65,4 +65,5 @@ printer and keep the project's settings. The plate thumbnails are the designer's
 Measure the XIAO (board thickness, socket height and overhang) and rerun if `pcb_t`, `usb_c_h` or
 `usb_over` turn out different: they are the water cube's defaults.
 
-Onshape and Bambu Studio lessons: [LESSON_WLED_CUBE.md](LESSON_WLED_CUBE.md).
+Lessons: the ring holder in Onshape, [LESSON_WLED_CUBE.md](LESSON_WLED_CUBE.md). The base cuts by hand in
+Bambu Studio, [LESSON_BASE_BAMBU.md](LESSON_BASE_BAMBU.md).

@@ -5,8 +5,8 @@ feature for feature, with the same variable names. Pictures: [README](README.md)
 
 **The base has no Onshape lesson.** It's the designer's mesh (an STL from their 3MF). Onshape
 imports meshes, but it can't cut or join them like normal parts. The generator makes the cuts with
-mesh booleans. Bambu Studio's negative parts can do the same by hand: ask Claude for that
-walkthrough if you want it.
+mesh booleans. To make the same cuts by hand, use Bambu Studio's negative parts:
+[LESSON_BASE_BAMBU.md](LESSON_BASE_BAMBU.md).
 
 **New tools in this lesson:** **Circular pattern** of features, and extruding **Up to** a height
 measured from a sketch on a face.
