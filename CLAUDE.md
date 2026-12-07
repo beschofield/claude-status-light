@@ -82,7 +82,7 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
 | Rings | RGB 1643 (on the home light) and RGBW 2852 natural (not used yet). |
 | Hooks / client on charon | **Not installed** (checked 2026-12-06). On hold while #1 is the USB light. |
 | Work machines | **macOS and Linux, Python 3 allowed** (owner, 2026-12-06). Nothing installed yet. Linux needs the account in `dialout` for `/dev/ttyACM0` (docs/work-usb.md). |
-| Enclosure | **Trying the WLED Cube (owner, 2026-12-06):** MakerWorld "WLED Cube" by Steven (CC BY-NC), all white matte PLA, no translucent PETG. model/wled_cube/: the designer's base with a XIAO recess, plug channel and cable notch, plus our ring holder for the 36.8 mm ring; print from `out/wled_cube_status_light.3mf` (regenerate it, it's not in git). Not printed yet. Water cube (model/water_cube/, base merged in PR #10, PR #14 open for the USB opening) is on hold, not printed. Plumbob shelved. Mushroom base not continued. |
+| Enclosure | **Trying the WLED Cube (owner, 2026-12-06):** MakerWorld "WLED Cube" by Steven (CC BY-NC), all white matte PLA, no translucent PETG. model/wled_cube/: the designer's base with a XIAO recess, plug channel and cable notch, plus our ring holder for the 36.8 mm ring; print from `out/wled_cube_status_light.3mf` (regenerate it, it's not in git). Ring holder printed: fits (~0.75 mm play, owner OK). First base print: the wires soldered to the XIAO's edge pads wouldn't fit the board-width slot; PR #16 widens the slot's USB-C half to 29.8 mm, so reprint the base. Water cube (model/water_cube/, base merged in PR #10, PR #14 open for the USB opening) is on hold, not printed. Plumbob shelved. Mushroom base not continued. |
 | Repo | PRs #1-#8, #10-#13 and #15 (WLED Cube) merged; #9 closed (superseded by #11). Open: #14 (water cube USB opening, on hold) and the Bambu Studio base lesson PR (2026-12-06). |
 
 **Next steps, in order** (USB work light first, owner 2026-12-06)
@@ -107,6 +107,7 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
    open `out/wled_cube_status_light.3mf` in Bambu Studio, print the Ring plate first (check the ring
    sits on the posts), then Base (supports on) and Diffusor. Owner measures the XIAO (board
    thickness, USB-C socket height and overhang); Claude sets `pcb_t`/`usb_c_h`/`usb_over` and reruns.
+   After any change: `uv run model/wled_cube/check_wled_cube.py` (fit and Bambu-lesson checks).
 7. **Update docs/WORK-LIGHT-BRIEF.md** with anything about the work light that changes.
 
 ## Open items / notes

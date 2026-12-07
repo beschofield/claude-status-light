@@ -12,16 +12,18 @@ layer slider.
 
 **Time:** about 30-45 minutes.
 
-**Checked:** the nine boxes below, applied to the designer's mesh by script, give the generator's
-base to within 0.2 mm³, from a 0.01 mm overlap the generator adds at a joint (2026-12-06).
+**Checked:** `uv run model/wled_cube/check_wled_cube.py` applies the eleven boxes below to the
+designer's mesh and compares the result with the generator's base. They match to within 0.2 mm³;
+the difference is a 0.01 mm overlap the generator adds at a joint. It also checks that the XIAO,
+its wires, the plug and the cable all clear the base.
 
 ---
 
 ## For a Claude session teaching or extending this
 
-Keep the box table in step with the generator: same names, same numbers. If you change a
-generator variable, recompute the boxes and rerun the check (subtract the boxes from the
-designer's mesh, union the fill box, compare with `make_base()`: the difference should be ~0).
+Keep the box table in step with the generator and with `NEGATIVE`/`NORMAL` in
+`check_wled_cube.py`: same names, same numbers. If you change a generator variable, recompute the
+boxes, update both, and rerun the check: both differences should be ~0.
 The cut is split into boxes that never overlap the bridges. That way it doesn't matter whether
 Bambu Studio cuts negative parts out of added normal parts too.
 
@@ -49,7 +51,7 @@ the cable leaves)** is the **front edge of the plate**, nearest you in the defau
 Do this once slowly, then repeat it for each row of the table.
 1. Right-click `root` in the Objects list → **Add negative part** → **Box**. A grey box appears
    inside the base and a new line appears under `root`.
-2. Right-click the new line → **Rename** and give it the box's name from the table. With nine
+2. Right-click the new line → **Rename** and give it the box's name from the table. With eleven
    boxes, names save you later.
 3. With that line selected, in the panel under the list (still **World coordinates**):
    - Click the **lock** icon next to Size/Scale so it shows unlocked: otherwise the three sizes
@@ -70,6 +72,13 @@ Do this once slowly, then repeat it for each row of the table.
 | 6 | `air_front` | 18.6 | 1 | 2 | 128 | 128.9 | 3.5 | air in front of the front bridge |
 | 7 | `plug_channel` | 13.2 | 26.1 | 11.4 | 128 | 94.55 | 5.7 | your plug: 13.2 x 9.6 opening, z 0-11.4, as long as the plug |
 | 8 | `cable_notch` | 7 | 5 | 8.75 | 128 | 79.5 | 4.375 | the cable's way out, under the diffuser's edge (z 8.8) |
+| 9 | `wires_right` | 9 | 12.9 | 8.5 | 138.4 | 113.55 | 6.75 | room for the D2 wire: the slot's USB-C half, widened |
+| 10 | `wires_left` | 9 | 12.9 | 8.5 | 117.6 | 113.55 | 6.75 | room for the VUSB and GND wires |
+
+Boxes 9 and 10 widen the USB-C half of the slot to 29.8 mm, about 6 mm of air either side of the
+board, because the wires are soldered into the edge pads and bend up from there. They stop 12 mm
+from the USB-C end, so the far half of the slot is still board-width and centres the board. They
+start at x 5.9 so they never touch the bridges.
 
 Boxes 2-6 run from z 2.5 to 4.5 and leave two **bridges** (z 2.5-4) under the board's short ends.
 That's the generator's `bridge_h` = 1.5 of air for the wire tails. They overlap box 1 by 0.5 mm
@@ -84,7 +93,7 @@ Right-click `root` → **Add part** → **Box** (not "negative"), then set it as
 
 | # | Name | Size X | Size Y | Size Z | Pos X | Pos Y | Pos Z | What it is |
 |---|---|---|---|---|---|---|---|---|
-| 9 | `bridge_fill` | 11.8 | 2 | 1.5 | 128 | 127.4 | 3.25 | front bridge, across the centre hole (prints as a short bridge) |
+| 11 | `bridge_fill` | 11.8 | 2 | 1.5 | 128 | 127.4 | 3.25 | front bridge, across the centre hole (prints as a short bridge) |
 
 It touches the boxes beside it but doesn't overlap them, so no cut removes it.
 
@@ -93,7 +102,8 @@ It touches the boxes beside it but doesn't overlap them, so no cut removes it.
 1. **Slice plate**, then open the **Preview** tab. Drag the right-hand **layer slider** down:
    - **z 3.0-3.9**: two bars across the slot, at its back and front ends (the bridges), with air
      all round them. The front bar is whole, across the centre hole.
-   - **z 4.1-6**: one clean 18.6 x 22.3 slot, open at the back into the tunnel.
+   - **z 4.1-6**: the slot, open at the back into the tunnel. Its back half (the USB-C end) is wide,
+     29.8 mm, and its front half is board-width, 18.6 mm.
    - **z 9-11**: the slot opens into the designer's pocket. Behind it the plug channel runs back
      to 3.5 mm from the back face, where the cable notch takes over.
    - **z 0-8.8**: the cable notch in the middle of the back face, inside the designer's wider opening.

@@ -26,7 +26,11 @@ of Rauks' "LED Ambient Lamp", CC BY). Personal prints only. Three parts, all whi
 Why the base needs cuts: the designer's D1 Mini sits on the pocket floor with its USB-C at ~z 13,
 and the tunnel only fits a small plug. The owner's plug body is 12.23 x 8.56 x 25.5 mm (PR #14's
 opening: 13.2 x 9.6). On the floor, its top would hit the tunnel ceiling near the back. So:
-  1. a recess drops the XIAO 6 mm (board on bridges, socket centre z 6.6), and
+  1. a recess drops the XIAO 6 mm (board on bridges, socket centre z 6.6). Its USB-C half is
+     widened to `wire_hw` either side: the ring's wires are soldered into the edge pads (VUSB and GND
+     at the USB-C end, D2 third pin on the other side, ~8 mm in) and stick out past the 17.8 mm
+     board (19.1 mm across the solder, owner 2026-12-06), then bend up to the ring. The far half
+     stays board-width so it still centres the board. And
   2. the tunnel is cut to 13.2 wide x `chan_top` high for the plug's full length (still closed at the
      back wall: only the cable leaves through the designer's 14.4 x 8 opening), and
   3. a cable notch, `cable_w` wide, lifts that opening to just under the ledge the diffuser rests on
@@ -54,6 +58,8 @@ plug_w = 13.2         # opening for the owner's plug body (12.23 x 8.56 x 25.5),
 plug_h = 9.6
 plug_l = 25.5
 fit = 0.4
+wire_hw = 14.9        # widened half-width at the wired (USB-C) end: ~6 mm air per side; pocket is 15.65
+wire_y = 12.0         # widened part runs this far along the board from its USB-C end (D2 wire ~8-9 mm)
 cable_w = 7.0         # cable notch through the back wall (cables are ~3.5-5 mm)
 ledge_z = 8.75        # the diffuser's bottom edge rests at z 8.8: the notch stays under it
 
@@ -112,7 +118,8 @@ def make_base(v, t):
     base = to_manifold(v + [0, 0, BASE_OBJ[2]], t)
     hw = xiao_w / 2 + fit
     # 1. XIAO recess: from the socket face to the board's far end, down to rec_floor
-    recess = box(-hw, hw, y_usb - usb_over - fit, y_usb + xiao_l + fit, rec_floor, 11.0)
+    recess = box(-hw, hw, y_usb - usb_over - fit, y_usb + xiao_l + fit, rec_floor, 11.0) + \
+        box(-wire_hw, wire_hw, y_usb - usb_over - fit, y_usb + wire_y, rec_floor, 11.0)
     # 2. plug channel: plug width, up to chan_top, from the socket face back to chan_back
     chan = box(-plug_w / 2, plug_w / 2, chan_back, y_usb - usb_over + 0.01, -1.0, chan_top)
     notch = box(-cable_w / 2, cable_w / 2, -51.0, chan_back + 0.5, -1.0, ledge_z)

@@ -21,14 +21,19 @@ The designer's D1 Mini lies on the pocket floor with its USB-C at about z 13. Th
 only fits a small plug. Your plug body is 12.23 x 8.56 x 25.5 mm, so we:
 1. **XIAO recess**: the XIAO sits 6 mm lower, on two bridges (1.5 mm of air for the wire tails, clear
    of the castellated pads), with the USB-C end at the pocket's back edge. Socket centre z 6.6.
+   The USB-C half of the slot is 29.8 mm wide: the ring's wires are soldered into the edge pads
+   (VUSB and GND at the USB-C end, D2 third pad on the other side) and stick out past the board
+   (19.1 mm across), then bend up. The far half is board-width and centres the board. The first
+   base print (2026-12-06) had the whole slot board-width, and the wires wouldn't fit.
 2. **Plug channel**: 13.2 x 9.6 (the same opening as PR #14), as long as your plug.
 3. **Cable notch**: 7 mm wide, up to just under the diffuser's edge, so the cable leaves straight.
 4. **New ring holder**: a 3 mm disc that fills the seat flush, with a 31 mm hole for the wires and
    resistor. Three spokes carry posts that hold the ring 2 mm up, so its pads and solder are clear.
    Each spoke also has a tab that centres the ring by its hole. The LEDs end up at z 28-31.6.
 
-Checked by script: no overlap between the base and the XIAO, socket, plug or seated holder, and a
-4.5 mm cable clears the notch (0.1 mm touch at the top).
+Checked by `check_wled_cube.py`: no overlap between the base and the XIAO, its socket, the three
+wires (out 4 mm from the edge pads, then up), the plug, a 4.4 mm cable or the seated holder. It
+also checks that the Bambu lesson's boxes give the same base.
 
 ## Files
 
@@ -36,6 +41,7 @@ Checked by script: no overlap between the base and the XIAO, socket, plug or sea
 |---|---|
 | `make_wled_cube.py`: reads the designer's 3MF, writes everything below | yes |
 | `make_preview.py` writes `out/preview_section.png` | yes |
+| `check_wled_cube.py`: fit and lesson checks | yes |
 | `out/ring_holder.stl`: ours | yes |
 | `out/base_status_light.stl`: the designer's base with our cuts | no (mostly their mesh) |
 | `out/wled_cube_status_light.3mf`: the designer's project with both meshes swapped. Same three plates, supports and settings. **Print from this.** | no |
@@ -43,6 +49,7 @@ Checked by script: no overlap between the base and the XIAO, socket, plug or sea
 ```
 uv run model/wled_cube/make_wled_cube.py      # source: ~/Claude/status-light-models/Lamp_Base(1).3mf
 uv run model/wled_cube/make_preview.py
+uv run model/wled_cube/check_wled_cube.py
 ```
 
 ## Print (designer's profile: 0.2 mm, 2 walls, 15% infill, white matte PLA)
