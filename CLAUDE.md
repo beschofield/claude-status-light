@@ -5,8 +5,8 @@ Project context for Claude Code. Read this first.
 ## Goal
 Cute desk status lights that show what Claude Code is doing, at home and at work (work
 uses Claude Code on a different device). A kit, so more lights are easy: each light is a
-Seeed XIAO ESP32-C3 + a 12-LED NeoPixel ring. The first one (home) lives in a 3D-printed
-water cube (model/water_cube/); later ones may just sit in a jar or frosted cup.
+Seeed XIAO ESP32-C3 + a 12-LED NeoPixel ring. The first one lives in a 3D-printed
+cube (model/wled_cube/; earlier design: model/water_cube/); later ones may just sit in a jar or frosted cup.
 **Enclosure CAD (since 2026-12-06, owner: "I want it like the ghost figure"):** Claude generates
 each part with a Python generator (uv run, manifold3d) AND writes a complete click-by-click Onshape
 lesson for the same model, same variable names. Design decisions stay the owner's: recommend, let
@@ -81,8 +81,8 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
 | Rings | RGB 1643 (on the home light) and RGBW 2852 natural (not used yet). |
 | Hooks / client on charon | **Not installed** (checked 2026-12-06). On hold while #1 is the USB light. |
 | Work machines | **macOS and Linux, Python 3 allowed** (owner, 2026-12-06). Nothing installed yet. Linux needs the account in `dialout` for `/dev/ttyACM0` (docs/work-usb.md). |
-| Enclosure (home light) | **Water cube** (MakerWorld 1689905, the one-piece print profile): base merged in PR #10, see model/water_cube/README.md. Ring sits 4 mm above the base (low lights the cube evenly). Not printed yet. Plumbob (thing:6884246) shelved by the owner. Mushroom base (Onshape lessons 1-2, model/ONSHAPE.md) not continued. |
-| Repo | PRs #1-#8, #10 and #11 merged; #9 closed (superseded by #11). Clean `main` only: no other branches or worktrees (2026-12-06). |
+| Enclosure | **Trying the WLED Cube (owner, 2026-12-06):** MakerWorld "WLED Cube" by Steven (CC BY-NC), all white matte PLA, no translucent PETG. model/wled_cube/: the designer's base with a XIAO recess, plug channel and cable notch, plus our ring holder for the 36.8 mm ring; print from `out/wled_cube_status_light.3mf` (regenerate it, it's not in git). Not printed yet. Water cube (model/water_cube/, base merged in PR #10, PR #14 open for the USB opening) is on hold, not printed. Plumbob shelved. Mushroom base not continued. |
+| Repo | PRs #1-#8 and #10-#13 merged; #9 closed (superseded by #11). Open: #14 (water cube USB opening) and the WLED Cube PR (2026-12-06). |
 
 **Next steps, in order** (USB work light first, owner 2026-12-06)
 0. *Owner, at home:* flash XIAO #1 with `firmware/images/status-light-rgb_usb-full.bin` at **0x0**
@@ -102,11 +102,10 @@ data in that file, add new effects in src/looks.cpp only when a look needs one, 
    `~/.config/claude-status-light/client.conf` with `hub=http://127.0.0.1:8787` and the token,
    run `claude-light --test` while the owner watches the light, then (with the owner's OK, since
    hooks affect every session) merge `client/hooks-settings.json` into `~/.claude/settings.json`.
-6. *Enclosure, in parallel:* print the one-piece cube (translucent PETG, cooling fan off), then
-   `model/water_cube/out/groove_test.stl` at draft settings and check the cube drops in. Owner
-   measures the XIAO (board thickness, USB-C socket height and overhang); Claude sets
-   `pcb_t`/`usb_c_h`/`usb_over` and reruns the generator; print the base in white/light PLA;
-   assemble (README "Assemble": ring pads face the back, wires drop ~2.5 cm to the XIAO).
+6. *Enclosure, in parallel (WLED Cube, model/wled_cube/README.md):* `uv run model/wled_cube/make_wled_cube.py`,
+   open `out/wled_cube_status_light.3mf` in Bambu Studio, print the Ring plate first (check the ring
+   sits on the posts), then Base (supports on) and Diffusor. Owner measures the XIAO (board
+   thickness, USB-C socket height and overhang); Claude sets `pcb_t`/`usb_c_h`/`usb_over` and reruns.
 7. **Update docs/WORK-LIGHT-BRIEF.md** with anything about the work light that changes.
 
 ## Open items / notes
