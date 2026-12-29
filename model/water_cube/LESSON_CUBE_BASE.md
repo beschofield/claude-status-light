@@ -54,8 +54,8 @@ earlier ones, so order matters. Type the expression exactly, with the `#`.
 | `bridge_w` | `2` | 2 | bridge width |
 | `pad_clear` | `3` | 3 | bridges stop this far in from the long edges |
 | `stop_h` | `3` | 3 | stop above the bridge |
-| `usb_w` | `13` | 13 | cable plug opening width |
-| `usb_h` | `7.5` | 7.5 | cable plug opening height |
+| `usb_w` | `13.2` | 13.2 | cable plug opening width (owner's plug 12.23) |
+| `usb_h` | `9.6` | 9.6 | cable plug opening height (owner's plug 8.56) |
 | `usb_wall` | `2` | 2 | back wall at the port |
 | `recess_w` | `#xiao_w + 2 * #fit + 4` | 22.6 | thinned strip of back wall |
 | `recess_top` | `#base_h - #groove_d - 1` | 11.4 | top of the thinned strip |
